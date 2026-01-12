@@ -1,0 +1,229 @@
+/* Animated background */
+.lobby-page {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #1f3c4a, #0b1f26);
+}
+
+/* Moving gradient overlay */
+.lobby-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(106, 17, 203, 0.25),
+    rgba(37, 117, 252, 0.25),
+    rgba(0, 212, 255, 0.2)
+  );
+  animation: bgMove 12s ease infinite;
+  z-index: 0;
+}
+
+@keyframes bgMove {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-40px); }
+  100% { transform: translateX(0); }
+}
+
+/* Card glow */
+.lobby-form {
+  position: relative;
+  z-index: 1;
+}
+
+.lobby-form::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  filter: blur(40px);
+  opacity: 0.35;
+  z-index: -1;
+}
+
+/* Title polish */
+.lobby-form h1 {
+  font-size: 2.4rem;
+  background: linear-gradient(135deg, #ffffff, #d0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle */
+.lobby-form p {
+  margin-bottom: 30px;
+  letter-spacing: 0.3px;
+}
+
+/* Input hover */
+.form-group input:hover {
+  transform: scale(1.02);
+}
+
+/* Premium join button */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shine effect */
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: 0.6s;
+}
+
+button:hover::after {
+  left: 100%;
+}
+
+/* Footer icons animation */
+.lobby-form div span {
+  transition: transform 0.3s ease;
+}
+
+.lobby-form div span:hover {
+  transform: scale(1.3);
+}
+
+/* Page background – video call vibe */
+.lobby-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    135deg,
+    #0f2027,
+    #203a43,
+    #2c5364
+  );
+  padding: 20px;
+}
+
+/* Glassmorphism card */
+.lobby-form {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Heading */
+.lobby-form h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+
+/* Small subtitle (optional) */
+.lobby-form::after {
+  content: "Secure Video Meeting";
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+/* Form groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+.form-group label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Inputs */
+.form-group input {
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.4);
+  transform: scale(1.02);
+}
+
+/* Join button */
+button {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Button icon feel */
+button::before {
+  content: "🎥 ";
+}
+
+/* Entrance animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .lobby-form {
+    padding: 30px 20px;
+  }
+
+  .lobby-form h1 {
+    font-size: 1.8rem;
+  }
+
+  button {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,125 @@
+/* Main page */
+.room-page {
+  min-height: 100vh;
+  max-height: 95vh;
+  background: radial-gradient(circle at top, #1c1f2b, #0f111a);
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Top status bar */
+.status-bar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  font-size: 0.9rem;
+}
+
+/* Connection indicator */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.online {
+  background: #00e676;
+}
+
+.status-dot.offline {
+  background: #ff5252;
+}
+
+/* Video wrapper */
+.video-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: calc(100vh - 108px); /* status + controls */
+}
+
+/* Remote video */
+.remote-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: black;
+}
+
+/* Waiting state */
+.waiting-screen {
+  font-size: 1.05rem;
+  opacity: 0.65;
+}
+
+/* My video (picture-in-picture) */
+.my-video {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 180px;
+  height: 115px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+  background: black;
+}
+
+/* Bottom control bar */
+.control-bar {
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+/* Control buttons */
+.control-btn {
+  padding: 10px 20px;
+  border-radius: 24px;
+  border: none;
+  background: #2a2f45;
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.control-btn:hover {
+  background: #3b4170;
+  transform: translateY(-1px);
+}
+
+/* Primary call button */
+.call-btn {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+.call-btn:hover {
+  box-shadow: 0 0 14px rgba(106, 17, 203, 0.55);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .my-video {
+    width: 140px;
+    height: 90px;
+  }
+
+  .control-btn {
+    padding: 9px 16px;
+    font-size: 0.9rem;
+  }
+}
