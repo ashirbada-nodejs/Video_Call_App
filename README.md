@@ -1,0 +1,1 @@
+A lightweight, room-based video calling application built using WebRTC and Socket.io. Users can seamlessly join a meeting using a Room ID and engage in real-time, peer-to-peer audio/video communication with low latency and high reliability.
